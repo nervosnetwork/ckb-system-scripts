@@ -651,17 +651,12 @@ fn test_genesis_time_locked_cell() {
     // Test against ckb1qyqxs3hhwx2ttqcrk2yk2nsgqteglvfjt4hsjpzgxs,5200,2020-02-09
     let mut data_loader = DummyDataLoader::new();
 
-    let args = {
-        let mut args_buffer = Vec::new();
-        faster_hex::hex_decode_append(
-            b"6a7d3560d87009c5dcfdc76a4ac60d8a47bb1f312b02008403080720",
-            &mut args_buffer,
-        )
-        .unwrap();
-        Bytes::from(args_buffer)
-    };
+    let args = Bytes::from(
+        faster_hex::hex_decode_vec(b"6a7d3560d87009c5dcfdc76a4ac60d8a47bb1f312b02008403080720")
+            .unwrap(),
+    );
     let keys = {
-        let privkey_buffer: [u8; 32] = faster_hex::hex_decode_array(
+        let privkey_buffer = faster_hex::hex_decode_array::<32>(
             b"41a0bf7d6102fed4183acb0affa72cfb31726d9900964c7cb363632a26ecca18",
         )
         .unwrap();
