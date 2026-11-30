@@ -455,9 +455,7 @@ fn test_sighash_all_witness_append_junk_data() {
     let tx = sign_tx_by_input_group(tx, &privkey, 0, 2);
     let mut witnesses: Vec<_> = Unpack::<Vec<_>>::unpack(&tx.witnesses());
     // append junk data to first witness
-    let mut witness = Vec::new();
-    witness.resize(witnesses[0].len(), 0);
-    witness.copy_from_slice(&witnesses[0]);
+    let mut witness = witnesses[0].to_vec();
     witness.push(0);
     witnesses[0] = witness.into();
 

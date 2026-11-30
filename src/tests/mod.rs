@@ -14,7 +14,7 @@ use ckb_types::{
 use lazy_static::lazy_static;
 use std::collections::HashMap;
 
-pub const MAX_CYCLES: u64 = std::u64::MAX;
+pub const MAX_CYCLES: u64 = u64::MAX;
 pub const SIGNATURE_SIZE: usize = 65;
 
 lazy_static! {
@@ -85,11 +85,7 @@ pub fn sign_tx_by_input_group(
                 blake2b.update(&tx_hash.raw_data());
                 // digest the first witness
                 let witness = WitnessArgs::new_unchecked(tx.witnesses().get(i).unwrap().unpack());
-                let zero_lock: Bytes = {
-                    let mut buf = Vec::new();
-                    buf.resize(SIGNATURE_SIZE, 0);
-                    buf.into()
-                };
+                let zero_lock: Bytes = vec![0; SIGNATURE_SIZE].into();
                 let witness_for_digest = witness
                     .clone()
                     .as_builder()

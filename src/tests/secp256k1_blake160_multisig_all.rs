@@ -652,22 +652,20 @@ fn test_genesis_time_locked_cell() {
     let mut data_loader = DummyDataLoader::new();
 
     let args = {
-        let mut args_buffer = vec![0u8; 28];
-        faster_hex::hex_decode(
-            "6a7d3560d87009c5dcfdc76a4ac60d8a47bb1f312b02008403080720".as_bytes(),
-            args_buffer.as_mut_slice(),
+        let mut args_buffer = Vec::new();
+        faster_hex::hex_decode_append(
+            b"6a7d3560d87009c5dcfdc76a4ac60d8a47bb1f312b02008403080720",
+            &mut args_buffer,
         )
         .unwrap();
         Bytes::from(args_buffer)
     };
     let keys = {
-        let mut privkey_buffer = vec![0u8; 32];
-        faster_hex::hex_decode(
-            "41a0bf7d6102fed4183acb0affa72cfb31726d9900964c7cb363632a26ecca18".as_bytes(),
-            privkey_buffer.as_mut_slice(),
+        let privkey_buffer: [u8; 32] = faster_hex::hex_decode_array(
+            b"41a0bf7d6102fed4183acb0affa72cfb31726d9900964c7cb363632a26ecca18",
         )
         .unwrap();
-        vec![Privkey::from_slice(privkey_buffer.as_slice())]
+        vec![Privkey::from_slice(&privkey_buffer)]
     };
 
     let multi_sign_script = gen_multi_sign_script(&keys, 1, 0);
