@@ -62,9 +62,11 @@ fn main() {
         let mut hash = [0u8; 32];
         blake2b.finalize(&mut hash);
 
-        let actual_hash = faster_hex::hex_string(&hash);
-        if expected_hash != &actual_hash {
-            errors.push((name, expected_hash, actual_hash));
+        let mut actual_buf = [0u8; 64];
+        let actual_hash = faster_hex::hex_encode(&hash, &mut actual_buf)
+            .expect("64-byte buffer fits 32-byte hash");
+        if *expected_hash != actual_hash {
+            errors.push((name, expected_hash, actual_hash.to_owned()));
             continue;
         }
 
